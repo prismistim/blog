@@ -1,0 +1,22 @@
+
+{
+  "name": "blog (Astro + Bun)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "bun",
+  "overrideCommand": true,
+  "postCreateCommand": "bun install --frozen-lockfile",
+  "forwardPorts": [4321],
+  "portsAttributes": {
+    "4321": {
+      "label": "Astro Dev Server",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "zed": {
+      "extensions": ["astro", "biome"]
+    }
+  }
+}

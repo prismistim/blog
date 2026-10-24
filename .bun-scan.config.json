@@ -7,6 +7,11 @@
       "vulnerabilities": ["CVE-2024-45296", "CVE-2026-4923", "CVE-2026-4926"],
       "reason": "Only reached through dev/build tooling in this static site; no untrusted route patterns are accepted at runtime. Recheck when textlint/@astrojs/vercel release patched dependency paths.",
       "until": "2026-09-01"
+    },
+    "zod": {
+      "vulnerabilities": ["CVE-2023-54404"],
+      "reason": "Astro 5 requires Zod 3. Blog content is loaded from a trusted microCMS source at build time; no public endpoint accepts arbitrary Zod input. Reassess on Astro upgrade.",
+      "until": "2026-11-01"
     }
   }
 }

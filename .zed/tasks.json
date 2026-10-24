@@ -1,0 +1,18 @@
+
+[
+  {
+    "label": "Astro: Dev",
+    "command": "bun run dev --host 0.0.0.0",
+    "reveal": "always"
+  },
+  {
+    "label": "Astro: Build",
+    "command": "bun run build",
+    "reveal": "always"
+  },
+  {
+    "label": "Biome: Check",
+    "command": "bun run lint",
+    "reveal": "always"
+  }
+]

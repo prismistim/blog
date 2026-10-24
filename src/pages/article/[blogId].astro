@@ -1,5 +1,4 @@
 ---
-import { Picture } from 'astro:assets'
 import { getCollection } from 'astro:content'
 import { createMarkdown } from 'safe-marked'
 import BlogPost from '../../layouts/BlogPost.astro'
@@ -18,6 +17,13 @@ export async function getStaticPaths() {
 
 const post = Astro.props
 const IMAGE_TOKEN = '__ASTRO_IMAGE__'
+
+const imageUrl = (href: string, format: string) => {
+  const url = new URL(href)
+  url.searchParams.set('fm', format)
+  url.searchParams.set('q', '85')
+  return url.toString()
+}
 
 const markdown = createMarkdown({
   marked: {
@@ -103,19 +109,22 @@ if (tail) {
   <section class="content mt-6">
     {contentParts.map((part) =>
       part.type === 'image' ? (
-        <Picture
-          formats={['avif']}
-          fallbackFormat='webp'
-          alt={part.alt ?? ''}
-          decoding="async"
-          inferSize
-          priority={part.imageIndex === 0}
-          loading={part.imageIndex < 2 ? 'eager' : 'lazy'}
-          sizes="(max-width: 752px) 100vw, 752px"
-          widths={!part.isPortrait ? [1024, 1200, 1600] : undefined}
-          src={part.href}
-          quality={85}
-        />
+        <picture>
+          <source
+            srcset={imageUrl(part.href, 'avif')}
+            type="image/avif"
+          />
+          <source
+            srcset={imageUrl(part.href, 'webp')}
+            type="image/webp"
+          />
+          <img
+            src={part.href}
+            alt={part.alt ?? ''}
+            loading={part.imageIndex < 2 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </picture>
       ) : (
         <Fragment set:html={part.value} />
       ),
