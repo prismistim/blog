@@ -10,8 +10,8 @@
     },
     "zod": {
       "vulnerabilities": ["CVE-2023-54404"],
-      "reason": "Astro 5 requires Zod 3. Blog content is loaded from a trusted microCMS source at build time; no public endpoint accepts arbitrary Zod input. Reassess on Astro upgrade.",
-      "until": "2026-11-01"
+      "reason": "CVE rejected by CNA on 2026-10-28. NVD classifies the reported behavior as expected validator behavior.",
+      "until": "2027-02-01"
     }
   }
 }
