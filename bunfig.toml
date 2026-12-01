@@ -2,7 +2,7 @@
 [install]
 minimumReleaseAge = 259200 # seconds
 
-minimumReleaseAgeExcludes = ["@types/bun", "typescript"]
+minimumReleaseAgeExcludes = ["@types/bun", "typescript",  "cross-spawn@7.1.0"]
 
 [install.security]
 scanner = "bun-scan"

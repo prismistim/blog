@@ -23,7 +23,7 @@
     "chokidar": "^6.0.0"
   },
   "overrides": {
-    "cross-spawn": "^7.0.6",
+    "cross-spawn": "^7.1.0",
     "defu": "^6.1.7",
     "eslint": "^9.39.4",
     "fast-uri": "^3.1.2",
