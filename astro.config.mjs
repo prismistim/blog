@@ -50,7 +50,7 @@ export default defineConfig({
       cssVariable: '--font-ja',
       weights: [400, 500, 700],
       styles: ['normal'],
-      fallbacks: []
+      fallbacks: ['sans-serif']
     },
     {
       provider: fontProviders.google(),
