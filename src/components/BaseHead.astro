@@ -43,10 +43,10 @@ const { title, description, image = '/snowsphere.jpg', jsonLdSchema } = Astro.pr
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
 
-<Font cssVariable='--font-en' />
-<Font cssVariable='--font-ubuntu' />
-<Font cssVariable='--font-ja' />
-<Font cssVariable='--font-mono' />
+<Font cssVariable='--astro-font-en' />
+<Font cssVariable='--astro-font-ubuntu' />
+<Font cssVariable='--astro-font-ja' />
+<Font cssVariable='--astro-font-mono' />
 
 {jsonLdSchema && (
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLdSchema)}></script>

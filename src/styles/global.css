@@ -60,11 +60,11 @@ article p {
 }
 
 article pre {
-  @apply p-4 rounded-md overflow-x-auto text-sm leading-normal font-monospace;
+  @apply p-4 rounded-md overflow-x-auto text-sm leading-normal font-mono;
 }
 
 article pre > code {
-  @apply font-monospace;
+  @apply font-mono;
 }
 
 article blockquote {

@@ -1,4 +1,4 @@
-import { defineConfig, presetIcons, presetWebFonts, presetWind4, transformerDirectives } from 'unocss'
+import { defineConfig, presetIcons, presetWind4, transformerDirectives } from 'unocss'
 
 export default defineConfig({
   transformers: [transformerDirectives()],
@@ -12,9 +12,9 @@ export default defineConfig({
   ],
   theme: {
     font: {
-      main: 'var(--font-en), var(--font-ja)',
-      ubuntu: 'var(--font-ubuntu)',
-      mono: 'var(--font-mono)'
+      main: 'var(--astro-font-en), var(--astro-font-ja)',
+      ubuntu: 'var(--astro-font-ubuntu)',
+      mono: 'var(--astro-font-mono)'
     }
   }
 })

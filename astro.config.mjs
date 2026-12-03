@@ -31,7 +31,7 @@ export default defineConfig({
     {
       provider: fontProviders.google(),
       name: 'Manrope',
-      cssVariable: '--font-en',
+      cssVariable: '--astro-font-en',
       weights: ['200 800'],
       styles: ['normal'],
       fallbacks: []
@@ -39,15 +39,15 @@ export default defineConfig({
     {
       provider: fontProviders.google(),
       name: 'Ubuntu Sans',
-      cssVariable: '--font-ubuntu',
-      weights: ['200 800'],
+      cssVariable: '--astro-font-ubuntu',
+      weights: [600, 800],
       styles: ['normal'],
       fallbacks: ['sans-serif']
     },
     {
       provider: fontProviders.google(),
       name: 'IBM Plex Sans JP',
-      cssVariable: '--font-ja',
+      cssVariable: '--astro-font-ja',
       weights: [400, 500, 700],
       styles: ['normal'],
       fallbacks: ['sans-serif']
@@ -55,7 +55,7 @@ export default defineConfig({
     {
       provider: fontProviders.google(),
       name: 'M PLUS 1 Code',
-      cssVariable: '--font-mono',
+      cssVariable: '--astro-font-mono',
       weights: [400],
       styles: ['normal'],
       fallbacks: ['monospace']
