@@ -10,13 +10,14 @@ const { items } = Astro.props
 ---
 <ul class="flex flex-col gap-4">
   {
-    items.map((post) => (
+    items.map((post, index) => (
       <ArticleListItem
         id={post.id}
         title={post.data.title}
         description={post.data.description}
         tags={post.data.tags}
         publishedAt={post.data.publishedAt}
+        isLastItem={items.length - 1 === index}
       />
     ))
   }
