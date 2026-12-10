@@ -63,11 +63,7 @@ const { id, title, description, tags, publishedAt } = Astro.props
   }
 }
 
-.article-item {
-  @apply pb-4
-}
-
 .article-item:not(:last-child) {
-  @apply border-b border-b-stone-300/50;
+  @apply pb-4 border-b border-b-stone-300/50;
 }
 </style>

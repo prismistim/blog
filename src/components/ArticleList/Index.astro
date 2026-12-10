@@ -10,7 +10,7 @@ const { items } = Astro.props
 ---
 <ul class="flex flex-col gap-4">
   {
-    items.map((post, index) => (
+    items.map((post) => (
       <ArticleListItem
         id={post.id}
         title={post.data.title}
