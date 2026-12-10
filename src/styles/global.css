@@ -3,16 +3,18 @@
   --color-foreground: #262626;
   --color-link: #526b90;
   --color-link-hover: #8faac9;
+  --color-quote-border: #d4d4d4;
 }
 
 :root.dark {
-  --color-backgroud: #0a0a0a;
+  --color-background: #0a0a0a;
   --color-foreground: #d4d4d4;
   --color-link: #8faac9;
-  --color-link-hover: #526b90;
+  --color-link-hover: #b8cde5;
+  --clor-quote-border: #525252;
 }
 
 html {
-  background-color: var(--color-backgroud);
+  background-color: var(--color-background);
   color: var(--color-foreground);
 }

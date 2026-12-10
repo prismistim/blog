@@ -1,4 +1,6 @@
 .content {
+  max-width: 720px;
+  margin-inline: auto;
   font-size: 1rem;
   line-height: 2;
 
@@ -35,6 +37,11 @@
     margin-inline: auto;
   }
 
+  & ul,
+  & ol {
+    padding-inline-start: 1.5rem;
+  }
+
   & ul {
     list-style: disc;
     list-style-position: outside;
@@ -59,11 +66,8 @@
     display: block;
   }
 
-  & p {
-    line-height: 2rem;
-  }
-
   & pre {
+    padding: 1rem;
     border-radius: 0.375rem;
     overflow-x: auto;
     font-size: 0.875rem;
@@ -78,6 +82,6 @@
   & blockquote {
     padding-block: 0.25rem;
     padding-inline: 1rem;
-    border-inline-start: 2px solid var();
+    border-inline-start: 2px solid var(--color-quote-border);
   }
 }
