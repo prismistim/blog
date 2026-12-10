@@ -56,7 +56,7 @@ article ol {
 }
 
 article p {
-  @apply leading-7 text-base;
+  @apply leading-8 text-base;
 }
 
 article pre {
