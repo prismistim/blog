@@ -3,7 +3,7 @@
   --color-foreground: #262626;
   --color-link: #526b90;
   --color-link-hover: #8faac9;
-  --color-quote-border: #d4d4d4;
+  --color-quote-border: #344b6b;
 }
 
 :root.dark {
@@ -11,7 +11,7 @@
   --color-foreground: #d4d4d4;
   --color-link: #8faac9;
   --color-link-hover: #b8cde5;
-  --clor-quote-border: #525252;
+  --color-quote-border: #525252;
 }
 
 html {

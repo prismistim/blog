@@ -10,15 +10,14 @@ type Props = {
   description: Blog['data']['description']
   tags?: Blog['data']['tags']
   publishedAt: Blog['data']['publishedAt']
-  isLastItem: boolean
 }
 
-const { id, title, description, tags, publishedAt, isLastItem } = Astro.props
+const { id, title, description, tags, publishedAt } = Astro.props
 ---
-<li>
+<li class="article-item">
   <a
     href={`/article/${id}/`}
-    class="article-list-item"
+    class="article-item-content"
   >
     <div class="p-3">
       <h2 class="article-title">{title}</h2>
@@ -38,11 +37,10 @@ const { id, title, description, tags, publishedAt, isLastItem } = Astro.props
     </div>
   </a>
 </li>
-{ !isLastItem && <div class="border-b border-b-stone-300/50"></div> }
 
 <style lang="scss">
-.article-list-item {
-  @apply block rounded-md transition ease-in duration-100 cursor-pointer text-neutral-700 hover:bg-stone-300;
+.article-item-content {
+  @apply block rounded-md transition ease-in duration-100 cursor-pointer text-neutral-700 hover:bg-stone-200;
 
   h2.article-title {
     @apply text-neutral-800;
@@ -63,5 +61,13 @@ const { id, title, description, tags, publishedAt, isLastItem } = Astro.props
       @apply text-neutral-400;
     }
   }
+}
+
+.article-item {
+  @apply pb-4
+}
+
+.article-item:not(:last-child) {
+  @apply border-b border-b-stone-300/50;
 }
 </style>

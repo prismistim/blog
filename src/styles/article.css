@@ -51,10 +51,6 @@
       margin-block-start: 0.5rem;
     }
 
-    & > li > ul {
-      margin-block-start: 0.25rem;
-      margin-inline-start: 1rem;
-    }
   }
 
   & ol {
