@@ -1,5 +1,4 @@
 import { defineCollection } from 'astro:content'
-import { z } from 'astro/zod'
 import { createClient } from 'microcms-js-sdk'
 import { mockBlogs } from './fixtures/blogs'
 import { blogSchema } from './schemas/blog'
