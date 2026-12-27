@@ -14,56 +14,44 @@ type Props = {
 
 const { id, title, description, tags, publishedAt } = Astro.props
 ---
+
 <li class="article-item">
-  <a
-    href={`/article/${id}/`}
-    class="article-item-content"
-  >
-    <div class="p-3">
-      <h2 class="article-title">{title}</h2>
-      <p class="mt-1 text-sm italic">"{description}"</p>
-    </div>
-    <div class="article-tags">
-      <ul class="flex flex-wrap gap-x-2 text-sm" aria-label="タグ">
-        {tags?.map((tag) => (
-          <li>
-            <span>#{tag.name}</span>
-          </li>
-        ))}
-      </ul>
-      <span class="text-sm">
-        <FormattedDate date={publishedAt ?? ''} format="YYYY-MM-DD" />
-      </span>
-    </div>
+  <a href={`/article/${id}/`}>
+    <h2 class="article-title">{title}</h2>
   </a>
+  <div class="article-info">
+    <p>"{description}"</p>・
+    <FormattedDate date={publishedAt ?? ""} format="YYYY-MM-DD" />
+  </div>
 </li>
 
-<style lang="scss">
-.article-item-content {
-  @apply block rounded-md transition ease-in duration-100 cursor-pointer text-neutral-700 hover:bg-stone-200;
+<style lang="css">
+  .article-item {
+    --color-item-border: #eaeaea;
+    padding: 0.75rem;
 
-  h2.article-title {
-    @apply text-neutral-800;
-  }
-
-  .article-tags {
-    @apply w-full px-3 pt-1.5 pb-3 rounded-b-md flex justify-between text-neutral-600;
-  }
-
-  :global(html.dark) & {
-    @apply text-neutral-400 hover:bg-neutral-600;
-
-    h2.article-title {
-      @apply text-neutral-300;
+    a h2.article-title {
+      font-weight: 400;
+      color: var(--color-foreground);
     }
 
-    .article-tags {
-      @apply text-neutral-400;
+    a:hover h2.article-title {
+      color: var(--color-link-hover);
+    }
+
+    .article-info {
+      margin-top: 0.25rem;
+      display: flex;
+      font-size: 0.875rem;
+      color: var(--color-text-sub);
+    }
+
+    &:not(:last-child) {
+      border-bottom: solid 1px var(--color-item-border);
     }
   }
-}
 
-.article-item:not(:last-child) {
-  @apply pb-4 border-b border-b-stone-300/50;
-}
+  :global(.dark) .article-item {
+    --color-item-border: #424242;
+  }
 </style>

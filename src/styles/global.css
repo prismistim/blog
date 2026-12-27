@@ -4,6 +4,7 @@
   --color-link: #526b90;
   --color-link-hover: #8faac9;
   --color-quote-border: #344b6b;
+  --color-text-sub: #8d8d8d;
 }
 
 :root.dark {
@@ -12,6 +13,7 @@
   --color-link: #8faac9;
   --color-link-hover: #b8cde5;
   --color-quote-border: #525252;
+  --color-text-sub: #8d8d8d;
 }
 
 html {
