@@ -21,22 +21,13 @@ const { post } = Astro.props as Props
     <link rel="preload" as="image" href="https://asset2.asayake.dev/thumb/sola.webp">
   </head>
 
-  <body class="container mx-auto px-6 max-w-[800px] font-main">
+  <body class="mx-auto px-6 max-w-[800px] font-main">
     <Header />
     <main>
       <article>
-        <header class="min-h-60 md:min-h-80 mb-6 p-6 rounded-md backdrop-blur-xl text-neutral-100 text-shadow-lg overflow-hidden bg-neutral-900">
-          <div class="absolute inset-0 -z-10 grayscale-60 bg-[url(https://asset2.asayake.dev/thumb/sola.webp)] bg-cover"></div>
-          <h1 id="article_title" class="text-xl tracking-wider text-shadow-lg">{post.data.title}</h1>
-          <dl class="mt-4 inline-block">
-            <dt class="text-sm text-neutral-100/80">published_at</dt>
-            <dd><FormattedDate date={post.data.publishedAt ?? ''} format='YYYY-MM-DD' /></dd>
-            {post.data.updatedAt && (
-                <dt class="mt-2 text-sm text-neutral-100/80">updated_at</dt>
-                <dd><FormattedDate date={post.data.oldUpdatedAt ?? post.data.updatedAt} format='YYYY-MM-DD' /></dd>
-              )
-            }
-          </dl>
+        <header>
+          <FormattedDate date={post.data.publishedAt ?? ''} format='YYYY-MM-DD' />
+          <h1 id="article_title" class="text-xl tracking-wider">{post.data.title}</h1>
         </header>
         {post.data.isCW ? (
           <details class="group mt-6">
@@ -58,7 +49,26 @@ const { post } = Astro.props as Props
   </body>
 </html>
 
-<style lang="scss">
+<style lang="css">
+main {
+  margin-block-start: 2rem;
+  
+  header {
+    /*padding: 0.5rem;*/
+    min-height: 64px;
+  
+    time {
+      font-size: 0.875rem;
+      color: var(--color-text-sub);
+    }
+  
+    #article_title {
+      font-size: 1.375rem;
+      font-weight: 500;
+    }
+  }
+}
+
 .article-foot-nav {
   @apply flex justify-between mt-6 py-4 border-t border-neutral-600 border-dotted;
 
