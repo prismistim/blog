@@ -20,7 +20,7 @@ const { id, title, description, publishedAt } = Astro.props
     <h2 class="article-title">{title}</h2>
   </a>
   <div class="article-info">
-    <p>"{description}"</p>・
+    <p>"{description}"</p><span>・</span>
     <FormattedDate date={publishedAt ?? ""} format="YYYY-MM-DD" />
   </div>
 </li>
@@ -53,5 +53,18 @@ const { id, title, description, publishedAt } = Astro.props
 
   :global(.dark) .article-item {
     --color-item-border: #424242;
+  }
+
+  @media screen and (max-width: 640px) {
+    .article-item {
+      .article-info {
+        flex-direction: column;
+        gap: 0.25rem;
+
+        span {
+          display: none;
+        }
+      }
+    }
   }
 </style>
