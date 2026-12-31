@@ -5,6 +5,9 @@
   --color-link-hover: #8faac9;
   --color-quote-border: #344b6b;
   --color-text-sub: #7a7a7a;
+  --color-navbar-text: #9c9c9c;
+  --color-navbar-text-hover: var(--color-link-hover);
+  --spacing: 0.25rem;
 }
 
 :root.dark {

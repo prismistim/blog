@@ -12,7 +12,7 @@ export default defineConfig({
   ],
   theme: {
     font: {
-      main: 'var(--astro-font-en), var(--astro-font-ja)',
+      main: 'var(--astro-font-ja)',
       ubuntu: 'var(--astro-font-ubuntu)',
       mono: 'var(--astro-font-mono)'
     }

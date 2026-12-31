@@ -5,7 +5,7 @@ import ColorThemeSwitcher from './ColorThemeSwitcher.astro'
 
 <nav class="navbar">
   <h2 class="site-title">
-    <a href="/" class="font-ubuntu">
+    <a href="/">
       {SITE_TITLE}
     </a>
   </h2>
@@ -24,33 +24,41 @@ import ColorThemeSwitcher from './ColorThemeSwitcher.astro'
   </div>
 </nav>
 
-<style lang="scss">
+<style lang="css">
 .navbar {
-  @apply sticky top-0 z-10 py-5 flex justify-between items-center backdrop-blur-lg bg-neutral-50/75;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: calc(var(--spacing) * 5);
+  background-color: var(--color-background);
 
   h2.site-title {
-    @apply text-md text-neutral-500 hover:text-neutral-900 decoration-neutral-500/40 underline-offset-4 opacity-75 transition duration-100 ease-in;
+    a {
+      color: var(--color-navbar-text);
+      font-family: "citizen", sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.6em;
+    }
+
+    a:hover {
+      color: var(--color-link-hover);
+    }
   }
 
   .icons {
-    @apply flex gap-x-4;
+    display: flex;
+    column-gap: calc(var(--spacing) * 4);
 
     a {
-      @apply text-2xl text-neutral-400/75 hover:text-neutral-900 transition ease-in duration-100;
-    }
-  }
-
-  :global(html.dark) & {
-    @apply bg-neutral-950/90;
-
-    h2.site-title {
-      @apply hover:text-neutral-100;
+      font-size: 1.5rem;
+      color: var(--color-navbar-text);
     }
 
-    .icons {
-      a {
-        @apply text-neutral-400/75 hover:text-neutral-100;
-      }
+    a:hover {
+      color: var(--color-link-hover);
     }
   }
 }

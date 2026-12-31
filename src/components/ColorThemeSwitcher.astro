@@ -34,12 +34,14 @@
   })()
 </script>
 
-<style lang="scss">
+<style lang="css">
 button {
-  @apply text-2xl text-neutral-400/75 hover:text-neutral-900 transition ease-in duration-100;
+  font-size: 1.5rem;
+  color: var(--color-navbar-text);
 
-  :global(html.dark) & {
-    @apply text-neutral-400/75 hover:text-neutral-100;
+  :hover {
+    cursor: pointer;
+    color: var(--color-navbar-text-hover);
   }
 }
 </style>

@@ -6,7 +6,7 @@ interface Props {
   format?: string
 }
 
-const { date, format = 'YYYY-MM-DD' } = Astro.props
+const { date, format = 'YYYY.MM.DD' } = Astro.props
 
 const localDate = dayjs(date).tz('Asia/Tokyo')
 ---
