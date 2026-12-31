@@ -27,7 +27,7 @@ const { post } = Astro.props as Props
       <article>
         <header>
           <FormattedDate date={post.data.publishedAt ?? ''} format='YYYY-MM-DD' />
-          <h1 id="article_title" class="text-xl tracking-wider">{post.data.title}</h1>
+          <h1 id="article_title">{post.data.title}</h1>
         </header>
         {post.data.isCW ? (
           <details class="group mt-6">
@@ -64,7 +64,7 @@ main {
   
     #article_title {
       font-size: 1.375rem;
-      font-weight: 500;
+      font-weight: 400;
     }
   }
 }

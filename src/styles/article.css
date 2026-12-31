@@ -51,10 +51,10 @@
   & ul {
     list-style: disc;
     list-style-position: outside;
-    line-height: 1.75;
+    line-height: 1.825;
 
     & > li + li {
-      margin-block-start: 0.5rem;
+      /*margin-block-start: 0.5rem;*/
     }
 
   }
